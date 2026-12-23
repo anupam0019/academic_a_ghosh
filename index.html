@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- EDIT: page title and description (shown in search results) -->
+<title>[Your Name] | [Your University]</title>
+<meta name="description" content="Homepage of [Your Name], lecturer at [Your University]: teaching, research and publications.">
+<style>
+  :root {
+    /* EDIT: change these to recolour the whole site */
+    --deep: #0b3a53;
+    --water: #14708a;
+    --pale: #eaf3f3;
+    --sun: #ffd23c;
+    --ink: #1b2a33;
+    --muted: #4c5f69;
+    --line: #c5d8da;
+    --serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+  body { margin: 0; font: 1.0625rem/1.65 var(--sans); color: var(--ink); background: #fff; }
+  .wrap { width: min(62rem, 100% - 2.5rem); margin-inline: auto; }
+  a { color: var(--water); text-underline-offset: .2em; }
+  a:focus-visible, summary:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
+  h1, h2, h3 { font-family: var(--serif); line-height: 1.15; text-wrap: balance; }
+  p { margin: 0 0 1rem; }
+  .skip { position: absolute; left: -999px; }
+  .skip:focus { left: 1rem; top: 1rem; background: #fff; padding: .5rem 1rem; z-index: 9; }
+
+  nav { position: sticky; top: 0; z-index: 5; background: #fff; border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; gap: 1.5rem; align-items: center; overflow-x: auto; }
+  nav a { padding: .9rem 0; color: var(--ink); text-decoration: none; white-space: nowrap; font-size: .95rem; }
+  nav a:hover { color: var(--water); text-decoration: underline; }
+  nav a.name { font: 600 1.1rem var(--serif); margin-right: auto; }
+
+  .hero { background: var(--deep); color: #fff; }
+  .hero .wrap { display: grid; grid-template-columns: 1fr 15rem; gap: 3rem; align-items: center; padding-block: 4.5rem 3rem; }
+  .hero h1 { font-size: clamp(2.4rem, 6vw, 4rem); margin: 0 0 1.25rem; padding-bottom: 1rem; border-bottom: 8px solid var(--sun); width: fit-content; }
+  .hero p { font-size: 1.15rem; margin: 0 0 .3rem; }
+  .hero a { color: #fff; }
+  .hero .links { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; margin-top: 1.4rem; font-size: 1rem; }
+  .hero svg { display: block; width: 100%; height: 3.5rem; }
+  figure { margin: 0; }
+  figcaption { font-size: .9rem; margin-top: .5rem; }
+  .photo { width: 100%; object-fit: cover; display: grid; place-items: center; text-align: center;
+           background: linear-gradient(#a9cfd6 55%, var(--water) 55%); color: var(--deep); font-size: .9rem; }
+  .portrait { aspect-ratio: 4 / 5; }
+
+  .intro { background: var(--pale); padding-block: 2.5rem 3.5rem; }
+  .intro .wrap { display: grid; grid-template-columns: 3fr 2fr; gap: 3.5rem; }
+  .intro h2 { font-size: 1.6rem; margin: 0 0 1rem; }
+  .intro ul { margin: 0; padding: 0; list-style: none; }
+  .intro li { padding: .65rem 0; border-top: 1px solid var(--line); }
+
+  main { padding-block: 2.5rem 1rem; }
+  details { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 0; }
+  summary::-webkit-details-marker { display: none; }
+  summary h2 { margin: 0; font-size: 1.6rem; }
+  summary:hover h2 { color: var(--water); }
+  summary::after { content: "+"; font: 1.8rem/1 var(--sans); color: var(--water); }
+  details[open] summary::after { content: "\2212"; }
+  .body { padding-bottom: 1.75rem; }
+  .entry { display: grid; grid-template-columns: 10rem 1fr; gap: .25rem 1.5rem; padding: .7rem 0; }
+  .entry > span { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .entry h3 { font: 600 1.0625rem/1.5 var(--sans); margin: 0; }
+  .entry p { margin: 0; color: var(--muted); }
+
+  .gallery { padding-block: 2.5rem 4rem; }
+  .gallery h2 { font-size: 1.6rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1.5rem; }
+  .grid .photo { aspect-ratio: 3 / 2; }
+  .grid figcaption { color: var(--muted); }
+
+  footer { background: var(--deep); color: #fff; padding-block: 2.75rem; }
+  footer h2 { margin: 0 0 1rem; font-size: 1.6rem; }
+  footer a { color: #fff; }
+  footer .wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem 3rem; }
+  footer h2 { grid-column: 1 / -1; margin: 0; }
+  footer p { margin: 0; overflow-wrap: anywhere; }
+
+  @media (max-width: 44rem) {
+    .hero .wrap { grid-template-columns: 1fr; gap: 2rem; padding-block: 2.5rem 2rem; }
+    .hero figure { width: 11rem; }
+    .intro .wrap { grid-template-columns: 1fr; gap: 2rem; }
+    .entry { grid-template-columns: 1fr; }
+    nav a.name { margin-right: .5rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#about">Skip to content</a>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="name" href="#top">[Your Name]</a>
+    <a href="#teaching">Teaching</a>
+    <a href="#research">Research</a>
+    <a href="#publications">Publications</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- ========== BANNER ========== -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>[Your Name]</h1>
+      <p>[Lecturer in Subject]</p>
+      <p>[Department], [University], [City]</p>
+      <div class="links">
+        <!-- EDIT: replace each # with your own address; delete any you don't use -->
+        <a href="#">Google Scholar</a>
+        <a href="#">ORCID</a>
+        <a href="#">ResearchGate</a>
+        <a href="#">CV (PDF)</a>
+      </div>
+    </div>
+    <figure>
+      <!-- EDIT: upload your photo as photo.jpg, then replace the next line with:
+           <img class="photo portrait" src="photo.jpg" alt="Portrait of Your Name"> -->
+      <div class="photo portrait">Your photo</div>
+      <figcaption>[Place, year]</figcaption>
+    </figure>
+  </div>
+  <svg viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#14708a" d="M0 30 C200 0 400 55 640 28 S1040 5 1200 30 V60 H0Z"/>
+    <path fill="#eaf3f3" d="M0 48 C240 22 460 64 720 44 S1080 30 1200 46 V60 H0Z"/>
+  </svg>
+</header>
+
+<!-- ========== ABOUT ========== -->
+<section class="intro" id="about">
+  <div class="wrap">
+    <div>
+      <h2>Welcome</h2>
+      <p>[Two or three sentences about who you are, what you teach and what you study.]</p>
+      <p>[A short paragraph on your current research, written so that a new student can follow it.]</p>
+    </div>
+    <div>
+      <h2>Research interests</h2>
+      <ul>
+        <li>[First interest]</li>
+        <li>[Second interest]</li>
+        <li>[Third interest]</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ========== EXPANDABLE SECTIONS ==========
+     To add an item, copy a whole <div class="entry"> ... </div> block.
+     Remove the word "open" to have a section start closed. -->
+<main class="wrap">
+
+  <details id="teaching" open>
+    <summary><h2>Teaching</h2></summary>
+    <div class="body">
+      <div class="entry"><span>[Semester]</span><div><h3>[Course title]</h3><p>[Level, day and room]. <a href="#">Syllabus</a>, <a href="#">slides</a></p></div></div>
+      <div class="entry"><span>[Semester]</span><div><h3>[Course title]</h3><p>[Level, day and room]. <a href="#">Syllabus</a></p></div></div>
+      <div class="entry"><span>Office hours</span><div><h3>[Day and time]</h3><p>[Room, or how to book]</p></div></div>
+    </div>
+  </details>
+
+  <details id="research" open>
+    <summary><h2>Research experience</h2></summary>
+    <div class="body">
+      <div class="entry"><span>[Year] to present</span><div><h3>[Position]</h3><p>[Department, institution, city]</p></div></div>
+      <div class="entry"><span>[Year] to [year]</span><div><h3>[Position]</h3><p>[Department, institution, city]</p></div></div>
+    </div>
+  </details>
+
+  <details id="publications">
+    <summary><h2>Publications</h2></summary>
+    <div class="body">
+      <div class="entry"><span>[Year]</span><div><h3>[Paper title]</h3><p>[Authors]. [Journal, volume, pages]. <a href="#">DOI</a></p></div></div>
+      <div class="entry"><span>[Year]</span><div><h3>[Paper title]</h3><p>[Authors]. [Journal, volume, pages]. <a href="#">DOI</a></p></div></div>
+    </div>
+  </details>
+
+  <details id="education">
+    <summary><h2>Education</h2></summary>
+    <div class="body">
+      <div class="entry"><span>[Year]</span><div><h3>[PhD in Subject]</h3><p>[University]</p></div></div>
+      <div class="entry"><span>[Year]</span><div><h3>[Master's in Subject]</h3><p>[University]</p></div></div>
+      <div class="entry"><span>[Year]</span><div><h3>[Bachelor's in Subject]</h3><p>[University]</p></div></div>
+    </div>
+  </details>
+
+  <details id="visits">
+    <summary><h2>Visits, conferences and workshops</h2></summary>
+    <div class="body">
+      <div class="entry"><span>[Month, year]</span><div><h3>[Event or host]</h3><p>[Talk, poster or visit; city, country]</p></div></div>
+      <div class="entry"><span>[Month, year]</span><div><h3>[Event or host]</h3><p>[Talk, poster or visit; city, country]</p></div></div>
+    </div>
+  </details>
+
+  <details id="misc">
+    <summary><h2>Miscellaneous</h2></summary>
+    <div class="body"><p>[Awards, reviewing, languages, hobbies]</p></div>
+  </details>
+</main>
+
+<!-- ========== GALLERY ==========
+     Upload photos, then replace each <div class="photo">...</div> with:
+     <img class="photo" src="prague.jpg" alt="Describe the picture" loading="lazy"> -->
+<section class="gallery wrap" id="gallery">
+  <h2>Gallery</h2>
+  <div class="grid">
+    <figure><div class="photo">Photo 1</div><figcaption>[Place, country]</figcaption></figure>
+    <figure><div class="photo">Photo 2</div><figcaption>[Place, country]</figcaption></figure>
+    <figure><div class="photo">Photo 3</div><figcaption>[Place, country]</figcaption></figure>
+  </div>
+</section>
+
+<!-- ========== CONTACT ========== -->
+<footer id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p>[Department, University]<br>[Office address]</p>
+    <p>Email: <a href="mailto:you@university.example">you@university.example</a></p>
+  </div>
+</footer>
+
+<script>
+  // Open a closed section when its menu link is used
+  function openTarget() {
+    var el = location.hash && document.getElementById(location.hash.slice(1));
+    if (el && el.tagName === "DETAILS") { el.open = true; el.scrollIntoView(); }
+  }
+  addEventListener("hashchange", openTarget);
+  openTarget();
+</script>
+</body>
+</html>

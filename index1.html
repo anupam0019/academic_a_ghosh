@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- EDIT: page title and description (shown in search results) -->
+<title>Dr. Alex Sample | Example University</title>
+<meta name="description" content="Academic homepage of Dr. Alex Sample, lecturer at Example University: research, publications, teaching and supervision.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/source-serif-4@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/source-sans-3@5/index.css">
+<style>
+:root {
+  /* EDIT: main colours */
+  --night: #171a3a;
+  --night2: #242850;
+  --blue: #3f5fa8;
+  --rose: #a63f5c;
+  --blush: #e9b8b4;
+  --mist: #f3f4f9;
+  --ink: #20233d;
+  --muted: #585d78;
+  --line: #d5d8e6;
+  --serif: "Source Serif 4 Variable", Charter, Cambria, Georgia, serif;
+  --sans: "Source Sans 3 Variable", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+body { margin: 0; font: 1.125rem/1.6 var(--sans); color: var(--ink); background: #fff; }
+.wrap { width: min(72rem, 100% - 3rem); margin-inline: auto; }
+h1, h2, h3 { font-family: var(--serif); line-height: 1.18; font-weight: 600; margin: 0; text-wrap: balance; }
+h2 { font-size: 1.95rem; }
+h3 { font-size: 1.25rem; }
+p { margin: 0 0 1rem; }
+a { color: var(--blue); text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { color: var(--rose); }
+:focus-visible { outline: 3px solid var(--rose); outline-offset: 3px; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; padding: .5rem 1rem; background: #fff; z-index: 10; }
+.sample { background: var(--blush); color: var(--night); font-size: 1rem; padding: .45rem 1.5rem; text-align: center; }
+
+nav { position: sticky; top: 0; z-index: 5; background: var(--night); color: #fff; }
+nav .wrap { display: flex; gap: 1.6rem; align-items: center; overflow-x: auto; scrollbar-width: none; }
+nav a { color: #dfe2f3; text-decoration: none; white-space: nowrap; padding: .95rem 0 .75rem; border-bottom: 3px solid transparent; font-size: 1.05rem; }
+nav a:hover, nav a.on { color: #fff; border-color: var(--blush); }
+nav a.name { font: 600 1.15rem var(--serif); margin-right: auto; color: #fff; border: 0; }
+
+.hero { background: var(--night); color: #fff; overflow: hidden; }
+.hero .cols { display: grid; grid-template-columns: minmax(0, 31rem) 1fr; gap: 3rem; margin-left: max(1.5rem, (100vw - 72rem) / 2); min-height: 35rem; }
+.hero .text { align-self: center; padding-block: 3.5rem; }
+.hero h1 { font-size: clamp(2.6rem, 5vw, 4rem); letter-spacing: -.015em; margin-bottom: 1rem; }
+.hero .role { font: 400 1.35rem/1.45 var(--serif); color: var(--blush); margin-bottom: 1.4rem; }
+.hero .lead { color: #dfe2f3; font-size: 1.2rem; }
+.links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 1.6rem; }
+.hero .links a { color: #fff; }
+.btn { background: #fff; color: var(--night) !important; text-decoration: none; padding: .55rem 1.2rem; border-radius: 3px; font-weight: 600; }
+.btn:hover { background: var(--blush); }
+.links a:not(.btn) { padding: .55rem 0; }
+.hero figure { margin: 0; display: flex; flex-direction: column; min-width: 0; }
+.stage { position: relative; flex: 1; min-height: 15rem; }
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hero figcaption { padding: .9rem 1.5rem 1.3rem 0; font-size: 1rem; line-height: 1.45; color: #c9cde4; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.2rem; margin-top: .55rem; }
+.controls label { display: flex; align-items: center; gap: .6rem; }
+.controls input { accent-color: var(--blush); width: 9rem; }
+.controls button { font: inherit; color: #fff; background: none; border: 1px solid #7c82ad; border-radius: 3px; padding: .15rem .8rem; cursor: pointer; min-width: 5rem; }
+.controls button:hover { background: var(--night2); }
+output { font-variant-numeric: tabular-nums; }
+
+/* Sections: heading in the margin, content on the right */
+section { padding-block: 4rem; }
+section + section { border-top: 1px solid var(--line); }
+.tint { background: var(--mist); }
+.split { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 2rem 4rem; }
+.split > header p { color: var(--muted); margin-top: .6rem; font-size: 1.05rem; line-height: 1.45; }
+
+.about { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 3rem; }
+.about .first { font: 400 1.4rem/1.5 var(--serif); }
+.portrait { width: 100%; aspect-ratio: 4/5; object-fit: cover; display: grid; place-items: center; background: linear-gradient(160deg, var(--blue), var(--night)); color: #fff; font: 600 3.5rem var(--serif); }
+dl { margin: 1rem 0 0; font-size: 1.05rem; }
+dt { color: var(--muted); }
+dd { margin: 0 0 .6rem; }
+.news { list-style: none; margin: 0; padding: 0; }
+.news li, .row { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: .2rem 1.5rem; padding: .85rem 0; border-top: 1px solid var(--line); }
+.news li:first-child, .row:first-of-type { border-top: 0; padding-top: 0; }
+time, .when { color: var(--muted); font-variant-numeric: tabular-nums; }
+.row h3 { font: 600 1.125rem/1.5 var(--sans); }
+.row p { margin: 0; }
+.sub { margin: 2.5rem 0 1rem; }
+
+.themes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; margin-top: 2.2rem; }
+.themes svg { width: 100%; height: auto; display: block; background: var(--night); margin-bottom: 1.1rem; }
+.themes h3 { margin-bottom: .5rem; }
+
+.tools { display: flex; flex-wrap: wrap; gap: .7rem 1rem; margin-bottom: 1.2rem; }
+.tools input { font: inherit; padding: .45rem .8rem; border: 1px solid #8388a6; border-radius: 3px; flex: 1 1 14rem; min-width: 0; color: inherit; background: #fff; }
+.tools select { font: inherit; padding: .45rem .8rem; border: 1px solid #8388a6; border-radius: 3px; color: inherit; background: #fff; }
+.year { font-size: 1.3rem; color: var(--rose); padding: 1.3rem 0 .2rem; }
+.pub { padding: .85rem 0; border-top: 1px solid var(--line); }
+.pub h4 { margin: 0; font: 600 1.18rem/1.4 var(--serif); }
+.pub p { margin: .15rem 0 .25rem; }
+.pub .me { font-weight: 650; }
+.pub summary { cursor: pointer; color: var(--blue); width: fit-content; }
+.pub pre { background: var(--mist); padding: 1rem; overflow-x: auto; font-size: .92rem; line-height: 1.5; margin: .5rem 0; }
+.pub button { font: inherit; background: #fff; border: 1px solid #8388a6; border-radius: 3px; padding: .2rem .9rem; cursor: pointer; color: inherit; }
+
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 40rem; }
+th { text-align: left; font-weight: 600; color: var(--muted); border-bottom: 2px solid var(--ink); padding: .4rem 1.2rem .5rem 0; }
+td { border-bottom: 1px solid var(--line); padding: .8rem 1.2rem .8rem 0; vertical-align: top; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 3.5rem; }
+.two ul { padding-left: 1.1rem; margin: .7rem 0 0; }
+.two li { margin-bottom: .5rem; }
+
+footer { background: var(--night); color: #dfe2f3; padding-block: 3.5rem 2rem; }
+footer h2 { color: #fff; margin-bottom: 1.5rem; }
+footer h3 { color: var(--blush); font-size: 1.15rem; margin-bottom: .4rem; }
+footer a { color: #fff; } footer a:hover { color: var(--blush); }
+footer .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem 3rem; }
+.visitors { margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid #40456f; }
+.visitors img { max-width: 100%; height: auto; display: block; }
+.slot { border: 1px dashed #7c82ad; padding: 1.2rem 1.5rem; margin: .6rem 0 0; width: fit-content; }
+footer .end { margin: 2.5rem 0 0; color: #b4b9d6; font-size: 1rem; }
+
+@media (max-width: 60rem) {
+  .split { grid-template-columns: 1fr; }
+  .hero .cols { grid-template-columns: 1fr; gap: 0; margin-left: 0; }
+  .hero .text { padding: 3rem 1.5rem 2rem; max-width: 40rem; }
+  .hero figcaption { padding-left: 1.5rem; }
+  .themes { grid-template-columns: 1fr; max-width: 32rem; }
+}
+@media (max-width: 42rem) {
+  .about, .two, footer .grid { grid-template-columns: 1fr; }
+  .portrait { max-width: 13rem; }
+  .news li, .row { grid-template-columns: 1fr; }
+  section { padding-block: 2.8rem; }
+  nav a.name { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print { nav, .sample, .hero figure, .tools, .pub details { display: none; } .hero, footer { background: #fff; } .hero *, footer * { color: #000 !important; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#about">Skip to content</a>
+
+<!-- DELETE the next line once all sample text is replaced -->
+<div class="sample">Template with fictional sample text. Replace it before publishing.</div>
+
+<nav aria-label="Main"><div class="wrap">
+  <a class="name" href="#top">Alex Sample</a>
+  <a href="#about">About</a>
+  <a href="#research">Research</a>
+  <a href="#publications">Publications</a>
+  <a href="#teaching">Teaching</a>
+  <a href="#supervision">Supervision</a>
+  <a href="#cv">CV</a>
+  <a href="#contact">Contact</a>
+</div></nav>
+
+<!-- ================= BANNER ================= -->
+<div class="hero" id="top"><div class="cols">
+  <div class="text">
+    <h1>Dr. Alex Sample</h1>
+    <p class="role">Lecturer in Applied Mathematics<br>Department of Mathematics, Example University</p>
+    <p class="lead">I study how order emerges in networks of interacting units, and I teach the mathematics behind it, from first-year calculus to doctoral seminars.</p>
+    <!-- EDIT: replace each # with your own address -->
+    <div class="links">
+      <a class="btn" href="#">Download CV</a>
+      <a href="#">Google Scholar</a>
+      <a href="#">ORCID</a>
+      <a href="#">GitHub</a>
+    </div>
+  </div>
+  <figure>
+    <div class="stage"><canvas id="field" role="img" aria-label="Animated grid of coupled oscillators forming waves"></canvas></div>
+    <figcaption>
+      Each stroke is an oscillator that adjusts to its neighbours. Colour and angle show its phase. Lower the coupling to zero and the waves dissolve; raise it and order returns.
+      <div class="controls">
+        <label>Coupling <input id="k" type="range" min="0" max="2" step="0.05" value="1.2"></label>
+        <span>Local order <output id="r">0.00</output></span>
+        <button id="play" type="button">Pause</button>
+      </div>
+    </figcaption>
+  </figure>
+</div></div>
+
+<!-- ================= ABOUT ================= -->
+<section id="about"><div class="wrap split">
+  <header><h2>About</h2></header>
+  <div>
+    <div class="about">
+      <div>
+        <p class="first">My work connects dynamical systems, network science and data analysis to explain collective behaviour in nature and technology.</p>
+        <p>I joined Example University in 2021 after postdoctoral research at the Sample Institute. My group combines mathematical theory with simulation and measured data, working with colleagues in neuroscience and climate research.</p>
+        <p>In teaching, I aim for clear foundations and early contact with real problems. My courses use open notes and code, and I welcome students who want to join a research project.</p>
+      </div>
+      <div>
+        <!-- EDIT: upload photo.jpg, then replace the next line with:
+             <img class="portrait" src="photo.jpg" alt="Portrait of Your Name"> -->
+        <div class="portrait" aria-hidden="true">AS</div>
+        <dl>
+          <dt>Office</dt><dd>Building A, room 214</dd>
+          <dt>Office hours</dt><dd>Tuesday, 14:00 to 16:00</dd>
+          <dt>Languages</dt><dd>English, Czech, German</dd>
+        </dl>
+      </div>
+    </div>
+    <h3 class="sub">News</h3>
+    <ul class="news">
+      <li><time>December 2026</time><span>New article on synchronization in adaptive networks accepted in the <em>Journal of Sample Dynamics</em>.</span></li>
+      <li><time>October 2026</time><span>Registration opened for the graduate seminar <a href="#teaching">Networks and Data</a>.</span></li>
+      <li><time>September 2026</time><span>Invited lecture at the Example Conference on Complex Systems.</span></li>
+    </ul>
+  </div>
+</div></section>
+
+<!-- ================= RESEARCH ================= -->
+<section id="research" class="tint"><div class="wrap">
+  <h2>Research</h2>
+  <div class="themes">
+    <article><svg id="f1" viewBox="0 0 300 180" role="img" aria-label="Two signals falling into step"></svg>
+      <h3>Synchronization</h3><p>When do independent rhythms lock together? I derive conditions for stable synchrony and test them on simulated and measured signals.</p></article>
+    <article><svg id="f2" viewBox="0 0 300 180" role="img" aria-label="Network with highly connected nodes"></svg>
+      <h3>Structure of networks</h3><p>How does the pattern of connections shape what a system can do? I study hubs, communities and links that change over time.</p></article>
+    <article><svg id="f3" viewBox="0 0 300 180" role="img" aria-label="Recurrence plot of a chaotic series"></svg>
+      <h3>Causality in time series</h3><p>What drives what? I develop methods that separate genuine influence from correlation in short, noisy recordings.</p></article>
+  </div>
+  <h3 class="sub">Projects and funding</h3>
+  <div class="row"><span class="when">2025 to 2028</span><div><h3>Adaptive Networks in Theory and Practice</h3><p>Principal investigator. Example Science Foundation, grant 00-00000.</p></div></div>
+  <div class="row"><span class="when">2022 to 2024</span><div><h3>Causal Methods for Climate Records</h3><p>Co-investigator with the Sample Institute. Example Research Council.</p></div></div>
+</div></section>
+
+<!-- ================= PUBLICATIONS (the list itself is near the end of this file) ================= -->
+<section id="publications"><div class="wrap split">
+  <header><h2>Publications</h2><p>Search by title, author or venue. Open "Cite" for a BibTeX entry.</p></header>
+  <div>
+    <div class="tools">
+      <input id="q" type="search" placeholder="Search publications" aria-label="Search publications">
+      <select id="type" aria-label="Publication type"><option value="">All types</option><option value="article">Journal articles</option><option value="inproceedings">Conference papers</option><option value="incollection">Book chapters</option></select>
+    </div>
+    <div id="pubs" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<!-- ================= TEACHING ================= -->
+<section id="teaching" class="tint"><div class="wrap split">
+  <header><h2>Teaching</h2><p>Courses in the 2026/27 academic year</p></header>
+  <div class="scroll" tabindex="0" role="region" aria-label="Course table"><table>
+    <thead><tr><th>Course</th><th>Level</th><th>Semester</th><th>Credits</th><th>Materials</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Calculus I</strong><br>Limits, derivatives and integrals</td><td>Bachelor</td><td>Winter</td><td>6</td><td><a href="#">Syllabus</a>, <a href="#">notes</a></td></tr>
+      <tr><td><strong>Dynamical Systems</strong><br>Stability, bifurcations and chaos</td><td>Master</td><td>Winter</td><td>5</td><td><a href="#">Syllabus</a>, <a href="#">slides</a></td></tr>
+      <tr><td><strong>Networks and Data</strong><br>Seminar with student projects</td><td>Doctoral</td><td>Summer</td><td>4</td><td><a href="#">Syllabus</a>, <a href="#">reading list</a></td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<!-- ================= SUPERVISION ================= -->
+<section id="supervision"><div class="wrap split">
+  <header><h2>Supervision</h2><p>Thesis topics and advice for prospective students</p></header>
+  <div class="two">
+    <div><h3>Open thesis topics</h3><ul>
+      <li>Synchronization on networks with delays (Master)</li>
+      <li>Visualizing recurrence in climate data (Bachelor)</li>
+      <li>Comparing causal discovery methods (Master)</li></ul></div>
+    <div><h3>How to apply</h3><p style="margin-top:.7rem">Send a short email with your study programme, the topic that interests you and a transcript. I reply within a week and then arrange a meeting.</p></div>
+  </div>
+</div></section>
+
+<!-- ================= CV ================= -->
+<section id="cv" class="tint"><div class="wrap split">
+  <header><h2>Curriculum vitae</h2><p><a href="#">Full CV (PDF)</a></p></header>
+  <div>
+    <h3 class="sub" style="margin-top:0">Appointments</h3>
+    <div class="row"><span class="when">2021 to present</span><div><h3>Lecturer</h3><p>Department of Mathematics, Example University</p></div></div>
+    <div class="row"><span class="when">2018 to 2021</span><div><h3>Postdoctoral researcher</h3><p>Sample Institute for Complex Systems</p></div></div>
+    <h3 class="sub">Education</h3>
+    <div class="row"><span class="when">2018</span><div><h3>PhD in Applied Mathematics</h3><p>Example University. Thesis: Collective Rhythms in Sparse Networks</p></div></div>
+    <div class="row"><span class="when">2014</span><div><h3>Master's degree in Mathematics</h3><p>Sample University</p></div></div>
+    <h3 class="sub">Talks and academic service</h3>
+    <div class="row"><span class="when">2026</span><div><h3>Invited lecture</h3><p>Example Conference on Complex Systems</p></div></div>
+    <div class="row"><span class="when">Since 2023</span><div><h3>Reviewer</h3><p>Journal of Sample Dynamics, Example Network Science</p></div></div>
+    <div class="row"><span class="when">2024</span><div><h3>Faculty Teaching Award</h3><p>Example University</p></div></div>
+  </div>
+</div></section>
+
+<!-- ================= CONTACT ================= -->
+<footer id="contact"><div class="wrap">
+  <h2>Contact</h2>
+  <div class="grid">
+    <div><h3>Email</h3><a href="mailto:alex.sample@university.example">alex.sample@university.example</a></div>
+    <div><h3>Address</h3>Department of Mathematics<br>Example University<br>1 Example Street, 100 00 City</div>
+    <div><h3>Office hours</h3>Tuesday, 14:00 to 16:00<br>Building A, room 214</div>
+  </div>
+  <!-- ================= VISITOR COUNTER =================
+       EDIT: 1. Create your free counter at https://flagcounter.com
+                Background colour 171A3A, text colour FFFFFF, border colour 171A3A
+             2. Copy its HTML code (the version for websites)
+             3. Paste it in place of the whole <p class="slot"> line below -->
+  <div class="visitors">
+    <h3>Visitors by country</h3>
+    <p class="slot">Paste your Flag Counter code here</p>
+  </div>
+  <p class="end">Last updated December 2026</p>
+</div></footer>
+
+<script>
+/* ================= EDIT: YOUR PUBLICATIONS =================
+   Copy one { ... }, line to add a paper. type: article, inproceedings or incollection. */
+const ME = "A. Sample";   // your name as written in author lists (shown in bold)
+const PUBLICATIONS = [
+  { year: 2026, type: "article", title: "Synchronization in adaptive networks with sparse coupling", authors: "A. Sample, B. Example", venue: "Journal of Sample Dynamics", details: "12(3), 101-118", link: "#" },
+  { year: 2025, type: "article", title: "Detecting causal influence in short time series", authors: "C. Placeholder, A. Sample", venue: "Example Network Science", details: "8(1), 22-41", link: "#" },
+  { year: 2025, type: "inproceedings", title: "Recurrence patterns in regional climate records", authors: "A. Sample, D. Template", venue: "Proceedings of the Example Conference on Complex Systems", details: "55-63", link: "#" },
+  { year: 2023, type: "incollection", title: "Teaching nonlinear dynamics through simulation", authors: "A. Sample", venue: "Handbook of Sample Pedagogy", details: "201-220", link: "#" },
+  { year: 2021, type: "article", title: "Hubs and collective rhythms: a mean-field approach", authors: "A. Sample, B. Example, C. Placeholder", venue: "Journal of Sample Dynamics", details: "7(2), 77-95", link: "#" }
+];
+
+/* ================= No need to edit below ================= */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function bibtex(p) {
+  const surname = p.authors.split(",")[0].trim().split(" ").pop().toLowerCase();
+  const key = surname + p.year + p.title.split(" ")[0].toLowerCase();
+  const m = p.details.match(/^(\d+)(?:\((\d+)\))?,\s*(.+)$/);
+  const f = [["author", p.authors.split(/,\s*/).join(" and ")], ["title", "{" + p.title + "}"],
+             [p.type === "article" ? "journal" : "booktitle", p.venue], ["year", p.year]];
+  if (m) { f.push(["volume", m[1]]); if (m[2]) f.push(["number", m[2]]); }
+  const pages = m ? m[3] : p.details;
+  if (pages) f.push(["pages", pages.replace("-", "--")]);
+  return "@" + p.type + "{" + key + ",\n" + f.map(x => "  " + x[0] + " = {" + x[1] + "}").join(",\n") + "\n}";
+}
+function showPubs() {
+  const q = $("q").value.trim().toLowerCase(), t = $("type").value;
+  const list = PUBLICATIONS.filter(p => (!t || p.type === t) && (p.title + p.authors + p.venue + p.year).toLowerCase().includes(q)).sort((a, b) => b.year - a.year);
+  let y = null;
+  $("pubs").innerHTML = list.map(p => (p.year !== y ? '<h3 class="year">' + (y = p.year) + "</h3>" : "") +
+    '<article class="pub"><h4>' + esc(p.title) + "</h4><p>" + esc(p.authors).replace(esc(ME), '<span class="me">$&</span>') +
+    ". <em>" + esc(p.venue) + "</em>, " + esc(p.details) + '. <a href="' + esc(p.link) + '">Read paper</a></p><details><summary>Cite</summary><pre>' +
+    esc(bibtex(p)) + '</pre><button type="button">Copy BibTeX</button></details></article>').join("") || "<p>No publications match. Try a shorter search or choose all types.</p>";
+}
+$("q").oninput = $("type").onchange = showPubs;
+$("pubs").onclick = async e => {
+  if (e.target.tagName !== "BUTTON") return;
+  const pre = e.target.previousElementSibling;
+  try { await navigator.clipboard.writeText(pre.textContent); e.target.textContent = "Copied"; }
+  catch { getSelection().selectAllChildren(pre); e.target.textContent = "Selected, press Ctrl+C"; }
+};
+showPubs();
+
+// Unfilled "#" links do nothing instead of jumping to the top
+document.addEventListener("click", e => { const a = e.target.closest('a[href="#"]'); if (a) e.preventDefault(); });
+
+// Highlight the current section in the menu
+const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting)
+  document.querySelectorAll("nav a:not(.name)").forEach(a => a.classList.toggle("on", a.hash === "#" + e.target.id)); }), { rootMargin: "-30% 0px -65% 0px" });
+document.querySelectorAll("section, footer, .hero").forEach(s => seen.observe(s));
+
+// Cyclic colours for phase
+const STOPS = [[233,184,180],[214,110,128],[120,84,160],[92,128,214],[176,200,236],[233,184,180]];
+const PAL = Array.from({ length: 60 }, (_, i) => { const x = i / 60 * 5, a = STOPS[x | 0], b = STOPS[(x | 0) + 1], f = x % 1;
+  return "rgb(" + a.map((v, j) => Math.round(v + (b[j] - v) * f)).join() + ")"; });
+
+// Banner: coupled phase oscillators on a grid
+let seed = 11; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+(() => {
+  const c = $("field"), g = c.getContext("2d"), S = 17, TAU = Math.PI * 2;
+  let W, H, n, m, th, om, nx, K = +$("k").value, on = !matchMedia("(prefers-reduced-motion: reduce)").matches, visible = true, last = 0, tick = 0;
+  function size() {
+    const d = Math.min(devicePixelRatio || 1, 2), w = c.clientWidth, h = c.clientHeight;
+    if (w === W && h === H || !w) return;
+    W = w; H = h; c.width = w * d; c.height = h * d; g.setTransform(d, 0, 0, d, 0, 0); g.lineCap = "round"; g.lineWidth = 2.6;
+    n = Math.ceil(w / S); m = Math.ceil(h / S); seed = 11;
+    th = Float32Array.from({ length: n * m }, () => rnd() * TAU); nx = new Float32Array(n * m);
+    om = Float32Array.from({ length: n * m }, () => .5 + (rnd() - .5) * .7);
+    for (let i = 0; i < 260; i++) step(.1);
+    draw();
+  }
+  function step(dt) {
+    let s = 0;
+    for (let y = 0; y < m; y++) for (let x = 0; x < n; x++) {
+      const i = y * n + x, t = th[i];
+      const a = th[x ? i - 1 : i] - t, b = th[x < n - 1 ? i + 1 : i] - t, u = th[y ? i - n : i] - t, v = th[y < m - 1 ? i + n : i] - t;
+      s += Math.cos(a) + Math.cos(b) + Math.cos(u) + Math.cos(v);
+      nx[i] = t + dt * (om[i] + K * (Math.sin(a) + Math.sin(b) + Math.sin(u) + Math.sin(v)));
+    }
+    [th, nx] = [nx, th]; return s / (4 * n * m);
+  }
+  let order = 0;
+  function draw() {
+    g.clearRect(0, 0, W, H);
+    const bins = PAL.map(() => []);
+    for (let i = 0; i < n * m; i++) { const p = ((th[i] % TAU) + TAU) % TAU; bins[Math.min(59, p / TAU * 60 | 0)].push(i); }
+    bins.forEach((b, k) => { g.strokeStyle = PAL[k]; g.beginPath();
+      for (const i of b) { const x = (i % n + .5) * S, y = ((i / n | 0) + .5) * S, a = Math.cos(th[i]) * 5.2, q = Math.sin(th[i]) * 5.2; g.moveTo(x - a, y - q); g.lineTo(x + a, y + q); }
+      g.stroke(); });
+  }
+  function frame(now) {
+    if (on && visible && now - last > 30) { last = now; order = step(.07); draw(); if (tick++ % 8 === 0) $("r").textContent = Math.max(0, order).toFixed(2); }
+    requestAnimationFrame(frame);
+  }
+  const label = () => $("play").textContent = on ? "Pause" : "Play";
+  $("k").oninput = e => { K = +e.target.value; if (!on) { on = true; label(); } };
+  $("play").onclick = () => { on = !on; label(); };
+  new ResizeObserver(size).observe(c);
+  new IntersectionObserver(e => visible = e[0].isIntersecting).observe(c);
+  size(); order = step(0); $("r").textContent = order.toFixed(2); label(); requestAnimationFrame(frame);
+})();
+
+// Three small research figures
+(() => {
+  const line = (f, col) => { let d = ""; for (let x = 0; x <= 300; x += 2) d += (x ? "L" : "M") + x + " " + f(x).toFixed(1); return '<path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="2.5"/>'; };
+  const gap = x => 2.6 * Math.exp(-x / 75);
+  $("f1").innerHTML = line(x => 90 - 48 * Math.sin(x / 13), "#d66e80") + line(x => 90 - 48 * Math.sin(x / 13 + gap(x)), "#b0c8ec");
+  seed = 5; const N = [], L = [], deg = [];
+  for (let i = 0; i < 46; i++) {
+    let best, bd = -1;
+    for (let t = 0; t < 60; t++) { const p = [16 + rnd() * 268, 14 + rnd() * 152], d = Math.min(...N.map(q => Math.hypot(p[0] - q[0], p[1] - q[1])), 1e4); if (d > bd) { bd = d; best = p; } }
+    if (i) { const near = N.map((q, j) => [Math.hypot(best[0] - q[0], best[1] - q[1]) / (1 + deg[j] * .7), j]).sort((a, b) => a[0] - b[0]).slice(0, 2); near.forEach(z => { L.push([i, z[1]]); deg[z[1]]++; }); }
+    N.push(best); deg.push(i ? 2 : 0);
+  }
+  $("f2").innerHTML = L.map(l => '<line x1="' + N[l[0]][0] + '" y1="' + N[l[0]][1] + '" x2="' + N[l[1]][0] + '" y2="' + N[l[1]][1] + '" stroke="#5c80d6" stroke-opacity=".65"/>').join("") +
+    N.map((p, i) => '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (1.6 + deg[i] * .55) + '" fill="' + (deg[i] > 6 ? "#e9b8b4" : "#b0c8ec") + '"/>').join("");
+  let v = .4; const s = []; for (let i = 0; i < 130; i++) { v = 3.83 * v * (1 - v) + (i % 41 === 0 ? .004 : 0); if (i >= 30) s.push(v); }
+  let d = ""; for (let i = 0; i < 100; i++) for (let j = 0; j < 60; j++) if (Math.abs(s[i] - s[j + 20]) < .035) d += "M" + i * 3 + " " + j * 3 + "h2.4v2.4h-2.4z";
+  $("f3").innerHTML = '<path d="' + d + '" fill="#d66e80"/>';
+})();
+</script>
+</body>
+</html>
